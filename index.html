@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kashinath Giri - Portfolio</title>
+    <meta name="description" content="Kashinath Giri - Electronics & Communication Engineer specializing in embedded systems, IoT projects, and Python development. Fresh graduate seeking opportunities in tech.">
+    <meta name="keywords" content="embedded systems engineer, Python developer, IoT projects, electronics engineer, communication engineer, fresh graduate">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" onerror="this.href='local/bootstrap.min.css'">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2a2a2a;
+            --accent-color: #ff69b4;
+            --secondary-color: #87ceeb;
+            --neon-blue: #4169e1;
+            --neon-pink: #ff1493;
+            --dark-bg: #36454f;
+            --card-bg: rgba(54, 69, 79, 0.8);
+            --white: #ffffff;
+            --gray: #708090;
+            --light-gray: #708090;
+            --granite-dark: #2f4f4f;
+            --granite-light: #696969;
+            --pink-glow: #ff69b4;
+            --blue-glow: #4169e1;
+            --linkedin-bg: #0a66c2;
+            --instagram-bg: #e4405f;
+            --facebook-bg: #1877f2;
+            --github-bg: #181717;
+            --twitter-bg: #1da1f2;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--white);
+            scroll-behavior: smooth;
+            background: linear-gradient(45deg, var(--granite-dark), var(--dark-bg), var(--granite-light));
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        .scroll-avatar {
+            position: fixed;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        .avatar-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: float 3s ease-in-out infinite;
+        }
+        .avatar-face {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--pink-glow), var(--blue-glow));
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 
+                0 0 20px var(--pink-glow),
+                0 0 40px var(--blue-glow),
+                inset 0 0 20px rgba(255, 105, 180, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transform: translateZ(20px);
+        }
+        .avatar-glow {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -20px;
+            left: -20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-10px) rotateY(180deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 105, 180, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(65, 105, 225, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundShift 10s ease-in-out infinite;
+        }
+        @keyframes backgroundShift {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(20px) translateY(-20px); }
+            50% { transform: translateX(-20px) translateY(20px); }
+            75% { transform: translateX(20px) translateY(20px); }
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px var(--pink-glow), 0 0 40px var(--blue-glow);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 30px var(--neon-pink), 0 0 50px var(--neon-blue);
+            transform: translateY(-5px) scale(1.05);
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .contact-box {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-box:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--neon-pink), 0 0 30px var(--neon-blue);
+        }
+        @media (max-width: 768px) {
+            .scroll-avatar { display: none; }
+            .contact-box { width: 80px; height: 80px; font-size: 1.2rem; margin: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(54, 69, 79, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 105, 180, 0.2); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+        <div class="container">
+            <a class="navbar-brand" href="#home" style="font-weight: 700; font-size: 1.5rem; color: var(--white); text-shadow: 0 0 10px var(--pink-glow); transform: translateZ(10px);">Kashinath Giri</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home" style="color: var(--white); font-weight: 500; margin: 0 10px; position: relative;">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" style="color: var(--white); font-weight: 500; margin: 0 10px; position: relative;">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education" style="color: var(--white); font-weight: 500; margin: 0 10px; position: relative;">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills" style="color: var(--white); font-weight: 500; margin: 0 10px; position: relative;">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certifications" style="color: var(--white); font-weight: 500; margin: 0 10px; position: relative;">Certifications</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects" style="color: var(--white); font-weight: 500; margin: 0 10px; position: relative;">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#achievements" style="color: var(--white); font-weight: 500; margin: 0 10px; position: relative;">Achievements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" style="color: var(--white); font-weight: 500; margin: 0 10px; position: relative;">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero py-5 text-center" style="background: linear-gradient(135deg, rgba(54, 69, 79, 0.9), rgba(47, 79, 79, 0.9)), radial-gradient(circle at 30% 30%, rgba(255, 105, 180, 0.1) 0%, transparent 50%); position: relative; overflow: hidden;">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 fade-in" style="color: var(--white); text-shadow: 0 0 20px var(--pink-glow); transform: translateZ(30px);">Kashinath Giri</h1>
+            <p class="lead mb-4 fade-in" style="color: var(--accent-color); text-shadow: 0 0 10px var(--pink-glow); transform: translateZ(20px);">Enthusiastic Electronics & Communication Engineer | Embedded Systems & Python Developer</p>
+            <img src="https://media.licdn.com/dms/image/v2/D4E03AQHe3lXA7h1Q3w/profile-displayphoto-shrink_400_400/B4EZYb3DVXHUAg-/0/?e=1759363200&v=beta&t=f6G8ruDkRrhnxcoQT4gsduLrObTgX-x_uhWGnML8h2c" alt="Kashinath Giri Profile Photo" class="rounded-circle mb-4 fade-in" style="width: 200px; height: 200px; border: 5px solid var(--accent-color); box-shadow: 0 0 30px var(--pink-glow); transform: translateZ(40px);" onerror="this.src='https://via.placeholder.com/200?text=Profile+Photo'; this.alt='Profile photo failed to load'">
+            <div class="mt-4">
+                <a href="#" class="btn btn-primary btn-lg glow-effect fade-in" style="background: linear-gradient(45deg, var(--pink-glow), var(--blue-glow)); border: none; color: var(--white); padding: 15px 35px; border-radius: 50px; transform: translateZ(20px);" onclick="alert('Please upload your resume PDF and update this link')">Download Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section py-5" style="background: linear-gradient(135deg, rgba(54, 69, 79, 0.8), rgba(47, 79, 79, 0.8));">
+        <div class="container">
+            <h2 class="section-title display-5 fw-bold text-center mb-5 fade-in" style="color: var(--white); text-shadow: 0 0 20px var(--pink-glow); transform: translateZ(20px);">About Me</h2>
+            <div class="row">
+                <div class="col-lg-8 fade-in">
+                    <p style="font-size: 1.1rem; color: var(--white); text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); transform: translateZ(10px);">
+                        I am an enthusiastic and dedicated fresh graduate in Electronics & Communication Engineering with a passion for embedded systems and Python development. My goal is to secure a position in a dynamic organization where I can enhance my technical skills, contribute to innovative projects, and grow professionally while helping the organization achieve its objectives.
+                    </p>
+                    <p style="font-size: 1.1rem; color: var(--white); text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); transform: translateZ(10px);">
+                        With a strong foundation in programming languages like Python, C, and C++, combined with hands-on experience in circuit design and simulation tools, I am eager to apply my knowledge in real-world applications and continue learning in the rapidly evolving field of technology.
+                    </p>
+                </div>
+                <div class="col-lg-4 fade-in">
+                    <div class="p-4 rounded-3 glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3);">
+                        <h4 class="mb-4" style="color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);"><i class="fas fa-user me-2"></i>Personal Details</h4>
+                        <div class="d-flex mb-2" style="color: var(--white);"><span style="font-weight: 600; width: 150px; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Email:</span> kashinathgiri909@gmail.com</div>
+                        <div class="d-flex mb-2" style="color: var(--white);"><span style="font-weight: 600; width: 150px; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Phone:</span> +91 6371423802</div>
+                        <div class="d-flex mb-2" style="color: var(--white);"><span style="font-weight: 600; width: 150px; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Nationality:</span> Indian</div>
+                        <div class="d-flex mb-2" style="color: var(--white);"><span style="font-weight: 600; width: 150px; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Languages:</span> Hindi, English, Odia</div>
+                        <div class="d-flex" style="color: var(--white);"><span style="font-weight: 600; width: 150px; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Hobbies:</span> Reading, Coding, Electronics Projects</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section py-5" style="background: linear-gradient(135deg, rgba(47, 79, 79, 0.8), rgba(54, 69, 79, 0.8)), radial-gradient(circle at 80% 20%, rgba(65, 105, 225, 0.05) 0%, transparent 50%);">
+        <div class="container">
+            <h2 class="section-title display-5 fw-bold text-center mb-5 fade-in" style="color: var(--white); text-shadow: 0 0 20px var(--pink-glow); transform: translateZ(20px);">Education</h2>
+            <div class="position-relative ps-4 fade-in" style="transform-style: preserve-3d;">
+                <div class="position-absolute start-0 top-0 bottom-0" style="width: 3px; background: linear-gradient(180deg, var(--neon-blue), var(--neon-pink)); box-shadow: 0 0 10px var(--pink-glow);"></div>
+                <div class="p-4 rounded-3 mb-4 glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); position: relative;">
+                    <h4 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Bachelor of Technology (Electronics & Communication Engineering)</h4>
+                    <div style="color: var(--neon-blue); font-weight: 600; font-size: 0.9rem; text-shadow: 0 0 10px var(--neon-blue);">2022 - 2026</div>
+                    <p style="color: var(--white);"><strong>Gandhi Institute of Engineering and Technology University, Gunupur</strong></p>
+                    <p style="color: var(--white);">GIET UNIVERSITY | CGPA: 7.63</p>
+                    <div class="position-absolute" style="left: -37px; top: 30px; width: 15px; height: 15px; border-radius: 50%; background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); border: 3px solid var(--dark-bg); box-shadow: 0 0 15px var(--pink-glow);"></div>
+                </div>
+                <div class="p-4 rounded-3 mb-4 glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); position: relative;">
+                    <h4 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Higher Secondary Education (+2 Science)</h4>
+                    <div style="color: var(--neon-blue); font-weight: 600; font-size: 0.9rem; text-shadow: 0 0 10px var(--neon-blue);">2022</div>
+                    <p style="color: var(--white);"><strong>North Odisha Higher Secondary School, Darada</strong></p>
+                    <p style="color: var(--white);">CHSE | Percentage: 71.83%</p>
+                    <div class="position-absolute" style="left: -37px; top: 30px; width: 15px; height: 15px; border-radius: 50%; background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); border: 3px solid var(--dark-bg); box-shadow: 0 0 15px var(--pink-glow);"></div>
+                </div>
+                <div class="p-4 rounded-3 mb-4 glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); position: relative;">
+                    <h4 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Secondary Education (10th)</h4>
+                    <div style="color: var(--neon-blue); font-weight: 600; font-size: 0.9rem; text-shadow: 0 0 10px var(--neon-blue);">2020</div>
+                    <p style="color: var(--white);"><strong>Ram Prasad Nodal High School</strong></p>
+                    <p style="color: var(--white);">BSE | Percentage: 55%</p>
+                    <div class="position-absolute" style="left: -37px; top: 30px; width: 15px; height: 15px; border-radius: 50%; background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); border: 3px solid var(--dark-bg); box-shadow: 0 0 15px var(--pink-glow);"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section py-5" style="background: linear-gradient(135deg, rgba(54, 69, 79, 0.8), rgba(47, 79, 79, 0.8));">
+        <div class="container">
+            <h2 class="section-title display-5 fw-bold text-center mb-5 fade-in" style="color: var(--white); text-shadow: 0 0 20px var(--pink-glow); transform: translateZ(20px);">Technical Skills</h2>
+            <div class="row">
+                <div class="col-lg-6 fade-in">
+                    <div class="mb-4">
+                        <h4 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);"><i class="fas fa-code me-2"></i>Programming Languages</h4>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">Python</span>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">C</span>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">C++</span>
+                    </div>
+                    <div class="mb-4">
+                        <h4 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);"><i class="fas fa-desktop me-2"></i>Generic Software</h4>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">MS-Word</span>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">MS-PowerPoint</span>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="mb-4">
+                        <h4 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);"><i class="fas fa-microchip me-2"></i>Specialized Tools</h4>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">Proteus Software</span>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">MATLAB</span>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">Keil uVision3</span>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">Keil uVision5</span>
+                        <span class="badge rounded-pill glow-effect m-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); padding: 12px 24px;">MPL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section py-5" style="background: linear-gradient(135deg, rgba(47, 79, 79, 0.8), rgba(54, 69, 79, 0.8));">
+        <div class="container">
+            <h2 class="section-title display-5 fw-bold text-center mb-5 fade-in" style="color: var(--white); text-shadow: 0 0 20px var(--pink-glow); transform: translateZ(20px);">Training & Certifications</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 fade-in">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-certificate me-3" style="font-size: 2rem; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);"></i>
+                        <div>
+                            <h4 class="mb-1" style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">YHills Certification in Programming in Python</h4>
+                            <p style="color: var(--white);">Comprehensive training in Python programming fundamentals and advanced concepts</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-microchip me-3" style="font-size: 2rem; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);"></i>
+                        <div>
+                            <h4 class="mb-1" style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">CTTC Certification in Embedded System</h4>
+                            <p style="color: var(--white);">Specialized training in embedded systems design, programming, and implementation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section py-5" style="background: linear-gradient(135deg, rgba(54, 69, 79, 0.8), rgba(47, 79, 79, 0.8));">
+        <div class="container">
+            <h2 class="section-title display-5 fw-bold text-center mb-5 fade-in" style="color: var(--white); text-shadow: 0 0 20px var(--pink-glow); transform: translateZ(20px);">Projects</h2>
+            <div class="row">
+                <div class="col-lg-6 fade-in mb-4">
+                    <div class="card glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); border-radius: 20px; padding: 30px; transform: translateZ(10px);">
+                        <h4 style="color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);">IoT-Based Home Automation System</h4>
+                        <div class="mb-3">
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Python</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Arduino</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">IoT</span>
+                        </div>
+                        <p style="color: var(--white);">Developed a comprehensive home automation system using IoT technology that allows remote control of household appliances through a mobile application. The system includes sensor integration for temperature, humidity, and motion detection.</p>
+                        <a href="#" class="btn btn-outline-primary glow-effect" style="border: 2px solid var(--neon-blue); color: var(--neon-blue); border-radius: 25px;" onclick="alert('Add your GitHub repository link here')">View Code</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in mb-4">
+                    <div class="card glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); border-radius: 20px; padding: 30px; transform: translateZ(10px);">
+                        <h4 style="color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);">Digital Signal Processing with MATLAB</h4>
+                        <div class="mb-3">
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">MATLAB</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">DSP</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Signal Analysis</span>
+                        </div>
+                        <p style="color: var(--white);">Implemented various digital signal processing algorithms including FFT, filtering techniques, and signal analysis. The project demonstrates practical applications of DSP concepts in audio and image processing.</p>
+                        <a href="#" class="btn btn-outline-primary glow-effect" style="border: 2px solid var(--neon-blue); color: var(--neon-blue); border-radius: 25px;" onclick="alert('Add your project demo link here')">View Demo</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in mb-4">
+                    <div class="card glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); border-radius: 20px; padding: 30px; transform: translateZ(10px);">
+                        <h4 style="color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);">Embedded System Design with Proteus</h4>
+                        <div class="mb-3">
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">C</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Proteus</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Microcontroller</span>
+                        </div>
+                        <p style="color: var(--white);">Designed and simulated various embedded systems using Proteus software, including LED control systems, sensor interfacing, and communication protocols. The project showcases circuit design and simulation skills.</p>
+                        <a href="#" class="btn btn-outline-primary glow-effect" style="border: 2px solid var(--neon-blue); color: var(--neon-blue); border-radius: 25px;" onclick="alert('Add your GitHub repository link here')">View Code</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in mb-4">
+                    <div class="card glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); border-radius: 20px; padding: 30px; transform: translateZ(10px);">
+                        <h4 style="color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);">Python-Based Data Analysis Tool</h4>
+                        <div class="mb-3">
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Python</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Data Analysis</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Visualization</span>
+                        </div>
+                        <p style="color: var(--white);">Created a comprehensive data analysis tool using Python libraries for processing and visualizing large datasets. The application includes statistical analysis features and interactive data visualization capabilities.</p>
+                        <a href="#" class="btn btn-outline-primary glow-effect" style="border: 2px solid var(--neon-blue); color: var(--neon-blue); border-radius: 25px;" onclick="alert('Add your GitHub repository link here')">View Code</a>
+                    </div>
+                </div>
+                <div class="col-lg-12 fade-in mb-4">
+                    <div class="card glow-effect" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); border-radius: 20px; padding: 30px; transform: translateZ(10px);">
+                        <h4 style="color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);">Microcontroller Programming with Keil</h4>
+                        <div class="mb-3">
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">C++</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Keil uVision</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">ARM</span>
+                            <span class="badge rounded-pill glow-effect me-2 mb-2" style="background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color);">Embedded C</span>
+                        </div>
+                        <p style="color: var(--white);">Developed multiple microcontroller-based projects using Keil uVision development environment. Projects include real-time systems, interrupt handling, timer programming, and peripheral interfacing.</p>
+                        <a href="#" class="btn btn-outline-primary glow-effect me-3" style="border: 2px solid var(--neon-blue); color: var(--neon-blue); border-radius: 25px;" onclick="alert('Add your GitHub repository link here')">View Code</a>
+                        <a href="#" class="btn btn-outline-primary glow-effect" style="border: 2px solid var(--neon-blue); color: var(--neon-blue); border-radius: 25px;" onclick="alert('Add your project demo link here')">View Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section py-5" style="background: linear-gradient(135deg, rgba(47, 79, 79, 0.8), rgba(54, 69, 79, 0.8));">
+        <div class="container">
+            <h2 class="section-title display-5 fw-bold text-center mb-5 fade-in" style="color: var(--white); text-shadow: 0 0 20px var(--pink-glow); transform: translateZ(20px);">Achievements & Activities</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 fade-in">
+                    <div class="d-flex align-items-start mb-4">
+                        <i class="fas fa-trophy me-3 mt-1" style="font-size: 1.5rem; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);"></i>
+                        <div>
+                            <h5 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Technical Workshops</h5>
+                            <p style="color: var(--white);">Actively participated in various technical workshops related to embedded systems, IoT development, and Python programming during college tenure.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <i class="fas fa-users me-3 mt-1" style="font-size: 1.5rem; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);"></i>
+                        <div>
+                            <h5 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Extracurricular Activities</h5>
+                            <p style="color: var(--white);">Engaged in college technical societies and participated in project exhibitions, demonstrating leadership and teamwork skills.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <i class="fas fa-code me-3 mt-1" style="font-size: 1.5rem; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);"></i>
+                        <div>
+                            <h5 style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Programming Competitions</h5>
+                            <p style="color: var(--white);">Participated in coding competitions and hackathons, showcasing problem-solving abilities and programming expertise.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section py-5" style="background: linear-gradient(135deg, rgba(13, 17, 23, 0.9), rgba(33, 38, 45, 0.9));">
+        <div class="container">
+            <h2 class="section-title display-5 fw-bold text-center mb-5 fade-in" style="color: var(--white); text-shadow: 0 0 20px var(--pink-glow); transform: translateZ(20px);">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6 fade-in mb-4">
+                    <div class="card glow-effect p-4" style="background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid rgba(255, 105, 180, 0.3); border-radius: 20px;">
+                        <h4 class="mb-4 text-center" style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">Contact Information</h4>
+                        <div class="d-flex flex-wrap justify-content-center">
+                            <div class="contact-box glow-effect" style="background: linear-gradient(45deg, var(--granite-dark), rgba(108, 117, 125, 0.8));">
+                                <a href="mailto:kashinathgiri909@gmail.com" style="color: var(--white); text-decoration: none;">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                            <div class="contact-box glow-effect" style="background: linear-gradient(45deg, var(--granite-dark), rgba(108, 117, 125, 0.8));">
+                                <a href="tel:+916371423802" style="color: var(--white); text-decoration: none;">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                            <div class="contact-box glow-effect" style="background: linear-gradient(45deg, var(--granite-dark), rgba(108, 117, 125, 0.8));">
+                                <a href="https://www.google.com/maps/place/Odisha,+India" target="_blank" style="color: var(--white); text-decoration: none;">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </a>
+                            </div>
+                            <div class="contact-box glow-effect" style="background: linear-gradient(45deg, var(--granite-dark), var(--linkedin-bg));">
+                                <a href="#" onclick="alert('Add your LinkedIn profile link here')" style="color: var(--white); text-decoration: none;">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                            </div>
+                            <div class="contact-box glow-effect" style="background: linear-gradient(45deg, var(--granite-dark), var(--github-bg));">
+                                <a href="#" onclick="alert('Add your GitHub profile link here')" style="color: var(--white); text-decoration: none;">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                            <div class="contact-box glow-effect" style="background: linear-gradient(45deg, var(--granite-dark), var(--instagram-bg));">
+                                <a href="#" onclick="alert('Add your Instagram profile link here')" style="color: var(--white); text-decoration: none;">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                            <div class="contact-box glow-effect" style="background: linear-gradient(45deg, var(--granite-dark), var(--facebook-bg));">
+                                <a href="#" onclick="alert('Add your Facebook profile link here')" style="color: var(--white); text-decoration: none;">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                            </div>
+                            <div class="contact-box glow-effect" style="background: linear-gradient(45deg, var(--granite-dark), var(--twitter-bg));">
+                                <a href="#" onclick="alert('Add your Twitter profile link here')" style="color: var(--white); text-decoration: none;">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center" style="background: linear-gradient(135deg, rgba(10, 10, 10, 0.95), rgba(13, 17, 23, 0.95)); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 105, 180, 0.2); color: var(--white);">
+        <div class="container">
+            <div class="d-flex justify-content-center mb-3">
+                <a href="#" class="mx-3 glow-effect" style="color: var(--white); font-size: 1.5rem; text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);" onclick="alert('Add your LinkedIn profile link here')"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="mx-3 glow-effect" style="color: var(--white); font-size: 1.5rem; text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);" onclick="alert('Add your GitHub profile link here')"><i class="fab fa-github"></i></a>
+                <a href="#" class="mx-3 glow-effect" style="color: var(--white); font-size: 1.5rem; text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);" onclick="alert('Add your Instagram profile link here')"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="mx-3 glow-effect" style="color: var(--white); font-size: 1.5rem; text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);" onclick="alert('Add your Facebook profile link here')"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="mx-3 glow-effect" style="color: var(--white); font-size: 1.5rem; text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);" onclick="alert('Add your Twitter profile link here')"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; <span id="currentDate"></span> Kashinath Giri. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 3D Scroll Avatar -->
+    <div class="scroll-avatar" id="scrollAvatar" aria-label="Section indicator avatar">
+        <div class="avatar-container">
+            <div class="avatar-glow"></div>
+            <div class="avatar-face">🚀</div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop" style="position: fixed; bottom: 30px; right: 150px; background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)); color: var(--primary-color); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; opacity: 0; visibility: hidden; transition: all 0.3s ease; box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" onerror="this.src='local/bootstrap.bundle.min.js'"></script>
+    <script>
+        // Initialize portfolio
+        const initPortfolio = () => {
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', e => {
+                    e.preventDefault();
+                    document.querySelector(anchor.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+
+            // Fade-in animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+            // Active nav link highlighting
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('section').forEach(section => navObserver.observe(section));
+
+            // Scroll avatar
+            const scrollAvatar = document.getElementById('scrollAvatar');
+            const sections = document.querySelectorAll('section');
+            let currentSection = 0;
+            const emojis = ['🚀', '👨‍💻', '🎓', '⚡', '🏆', '💼', '🌟', '📧'];
+            const updateAvatarPosition = () => {
+                const scrollPercent = window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight);
+                const avatarTop = 50 + (scrollPercent * (window.innerHeight - 200));
+                scrollAvatar.style.top = Math.min(Math.max(avatarTop, 50), window.innerHeight - 130) + 'px';
+                const rotation = scrollPercent * 360 * (window.pageYOffset > (scrollAvatar.lastScrollTop || 0) ? 1 : -1);
+                scrollAvatar.lastScrollTop = window.pageYOffset;
+                scrollAvatar.querySelector('.avatar-container').style.transform = 
+                    `rotateY(${rotation}deg) scale(${1 + Math.sin(scrollPercent * Math.PI * 4) * 0.1})`;
+                const targetSection = Math.floor(scrollPercent * sections.length);
+                if (targetSection !== currentSection && targetSection < emojis.length) {
+                    scrollAvatar.querySelector('.avatar-face').textContent = emojis[targetSection];
+                    currentSection = targetSection;
+                    scrollAvatar.style.transform = 'translateY(-50%) scale(1.2)';
+                    setTimeout(() => scrollAvatar.style.transform = 'translateY(-50%) scale(1)', 200);
+                }
+            };
+
+            // Throttled scroll
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(updateAvatarPosition);
+                    ticking = true;
+                    setTimeout(() => ticking = false, 16);
+                }
+            });
+
+            // Back to top
+            const backToTopButton = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                backToTopButton.classList.toggle('show', window.pageYOffset > 300);
+            });
+
+            // Update footer date
+            const currentDateElement = document.getElementById('currentDate');
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            currentDateElement.textContent = today.toLocaleDateString('en-US', options);
+        };
+        document.addEventListener('DOMContentLoaded', initPortfolio);
+    </script>
+</body>
+</html>
